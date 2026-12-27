@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Tribute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <audio id="ambient-audio" preload="auto" loop>
+    <source src="assets/audio.mp4" type="video/mp4" />
+  </audio>
+  <button type="button" class="audio-toggle" id="audio-toggle" aria-label="Play audio" aria-pressed="false">
+    <span aria-hidden="true" id="audio-icon">♫</span>
+  </button>
+
+  <main class="app" id="app">
+    <!-- Passcode Gate -->
+    <section id="screen-lock" class="screen screen--active screen--editorial" aria-labelledby="lock-heading">
+      <div class="lock-panel">
+        <div class="lock-panel__intro">
+          <p class="eyebrow">Private Edition</p>
+          <h1 id="lock-heading">A Birthday Archive</h1>
+          <p class="lead">
+            Enter the four-digit access code to unlock the tribute, photo gallery, and letter.
+          </p>
+        </div>
+
+        <div class="keypad-card" role="group" aria-label="Passcode entry">
+          <div class="pin-slots" id="pin-slots" aria-live="polite">
+            <span class="pin-slot"></span>
+            <span class="pin-slot"></span>
+            <span class="pin-slot"></span>
+            <span class="pin-slot"></span>
+          </div>
+
+          <div class="keypad" id="keypad">
+            <button type="button" class="key" data-key="1">1</button>
+            <button type="button" class="key" data-key="2">2</button>
+            <button type="button" class="key" data-key="3">3</button>
+            <button type="button" class="key" data-key="4">4</button>
+            <button type="button" class="key" data-key="5">5</button>
+            <button type="button" class="key" data-key="6">6</button>
+            <button type="button" class="key" data-key="7">7</button>
+            <button type="button" class="key" data-key="8">8</button>
+            <button type="button" class="key" data-key="9">9</button>
+            <button type="button" class="key key--ghost" data-action="clear" aria-label="Clear code">Clear</button>
+            <button type="button" class="key" data-key="0">0</button>
+            <button type="button" class="key key--ghost" data-action="backspace" aria-label="Delete last digit">⌫</button>
+          </div>
+
+          <p class="form-error" id="lock-error" role="alert"></p>
+          <button type="button" class="btn btn--primary btn--full" id="unlock-btn">Unlock</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hub -->
+    <section id="screen-hub" class="screen" aria-labelledby="hub-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">A Journey Through Our Love</p>
+          <h1 id="hub-heading">Choose a Chapter of My Heart</h1>
+        </header>
+
+        <div class="hub-grid">
+          <button type="button" class="hub-card" data-target="screen-tribute">
+            <span class="hub-card__index">01</span>
+            <h2 class="hub-card__title">Birthday Tribute</h2>
+            <p class="hub-card__meta">Dedication &amp; wish ritual</p>
+          </button>
+
+          <button type="button" class="hub-card" data-target="screen-journey">
+            <span class="hub-card__index">02</span>
+            <h2 class="hub-card__title">Our Journey</h2>
+            <p class="hub-card__meta">Moments that made us</p>
+          </button>
+
+          <button type="button" class="hub-card" data-target="screen-reasons">
+            <span class="hub-card__index">03</span>
+            <h2 class="hub-card__title">My Favorites</h2>
+            <p class="hub-card__meta">Little reasons I adore you</p>
+          </button>
+
+          <button type="button" class="hub-card" data-target="screen-wish">
+            <span class="hub-card__index">04</span>
+            <h2 class="hub-card__title">Make a Wish</h2>
+            <p class="hub-card__meta">Blow out the candle</p>
+          </button>
+
+          <button type="button" class="hub-card" data-target="screen-gallery">
+            <span class="hub-card__index">05</span>
+            <h2 class="hub-card__title">Our Memories</h2>
+            <p class="hub-card__meta">Photos, videos &amp; favorite moments</p>
+          </button>
+
+          <button type="button" class="hub-card" data-target="screen-promises">
+            <span class="hub-card__index">06</span>
+            <h2 class="hub-card__title">My Promises</h2>
+            <p class="hub-card__meta">A few forever promises</p>
+          </button>
+
+          <button type="button" class="hub-card" data-target="screen-letter">
+            <span class="hub-card__index">07</span>
+            <h2 class="hub-card__title">Letter</h2>
+            <p class="hub-card__meta">Personal note &amp; closing</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 1: Tribute -->
+    <section id="screen-tribute" class="screen screen--editorial" aria-labelledby="tribute-heading">
+      <div class="container">
+        <div class="top-bar">
+          <button type="button" class="btn btn--ghost" data-target="screen-hub">← Contents</button>
+          <button type="button" class="btn btn--secondary" data-target="screen-wish">Make a Wish →</button>
+        </div>
+
+        <div class="tribute-grid">
+          <div class="tribute-copy">
+            <p class="eyebrow">Chapter 01</p>
+            <h1 id="tribute-heading">Happy Birthday</h1>
+            <p>
+              To the person who brings steady warmth, humor, and perspective to every ordinary day—thank you for
+              every conversation, detour, and shared plan.
+            </p>
+            <p>
+              Here is to another year of thoughtful work, unhurried mornings, and memories worth keeping.
+            </p>
+            <p>
+              Some people enter our life and become a beautiful part of every memory. You are that person to me—
+              the one whose presence feels like comfort, whose smile feels like home, and whose love makes every
+              ordinary moment feel precious.
+            </p>
+            <p>
+              No matter how many words I write, they will never fully explain what you mean to me.
+              On this special day, I wish for your heart to always feel loved, your dreams to always feel possible,
+              and your life to always be surrounded by the happiness you bring to mine.
+            </p>
+          </div>
+
+          <figure class="frame">
+            <img src="assets/main photo.jpeg" alt="Main portrait for Deepu's birthday" loading="eager" decoding="sync" />
+            <figcaption>Our Favorite Moment</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Journey -->
+    <section id="screen-journey" class="screen screen--editorial" aria-labelledby="journey-heading">
+      <div class="container">
+        <div class="top-bar">
+          <button type="button" class="btn btn--ghost" data-target="screen-hub">← Contents</button>
+          <button type="button" class="btn btn--secondary" data-target="screen-reasons">Continue the Story →</button>
+        </div>
+
+        <header class="section-header">
+          <p class="eyebrow">Chapter 02</p>
+          <h1 id="journey-heading">Every Moment Led Me to You</h1>
+        </header>
+
+        <div class="journey-timeline">
+          <article class="journey-card">
+            <span class="journey-card__number">01</span>
+            <h2>The Beginning</h2>
+            <p>A beautiful start, a little nervous heart, and one feeling that kept growing.</p>
+          </article>
+          <article class="journey-card">
+            <span class="journey-card__number">02</span>
+            <h2>The Memories</h2>
+            <p>Laughs, calls, trips, celebrations, and ordinary days that became unforgettable.</p>
+          </article>
+          <article class="journey-card">
+            <span class="journey-card__number">03</span>
+            <h2>The Storms</h2>
+            <p>Every argument taught us, every tear strengthened us, and every return brought us closer.</p>
+          </article>
+          <article class="journey-card">
+            <span class="journey-card__number">04</span>
+            <h2>The Forever</h2>
+            <p>Still choosing you, still growing together, and still excited for every tomorrow.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Reasons -->
+    <section id="screen-reasons" class="screen" aria-labelledby="reasons-heading">
+      <div class="container">
+        <div class="top-bar">
+          <button type="button" class="btn btn--ghost" data-target="screen-hub">← Contents</button>
+          <button type="button" class="btn btn--secondary" data-target="screen-wish">Make a Wish →</button>
+        </div>
+
+        <header class="section-header">
+          <p class="eyebrow">Chapter 03</p>
+          <h1 id="reasons-heading">A Few Things I Love About You</h1>
+        </header>
+
+        <div class="reasons-grid">
+          <article><span>01</span><h2>Your Smile</h2><p>The kind that makes every difficult day feel lighter.</p></article>
+          <article><span>02</span><h2>Your Care</h2><p>Quietly present in every little thing you do for us.</p></article>
+          <article><span>03</span><h2>Your Strength</h2><p>The way you keep going and inspire me to do the same.</p></article>
+          <article><span>04</span><h2>Us</h2><p>The laughs, the bond, and the love that always finds its way back.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wish Ritual -->
+    <section id="screen-wish" class="screen screen--editorial" aria-labelledby="wish-heading">
+      <div class="wish-lights-out" aria-hidden="true"></div>
+      <div class="container container--narrow center">
+        <p class="eyebrow">Chapter 04 · Ritual</p>
+        <h1 id="wish-heading">Make a Wish</h1>
+        <p class="lead" id="wish-status">Select the candle below when you are ready.</p>
+
+        <button type="button" class="wish-trigger" id="wish-btn" aria-pressed="false">
+          <span class="wish-trigger__icon" id="wish-icon" aria-hidden="true">🕯️</span>
+          <span class="wish-trigger__label" id="wish-label">Extinguish Candle</span>
+        </button>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn--ghost" data-target="screen-hub">← Contents</button>
+          <button type="button" class="btn btn--secondary" data-target="screen-gallery">Next: Moments →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Gallery -->
+    <section id="screen-gallery" class="screen screen--editorial" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="top-bar">
+          <button type="button" class="btn btn--ghost" data-target="screen-hub">← Contents</button>
+          <button type="button" class="btn btn--secondary" data-target="screen-promises">Next: My Promises →</button>
+        </div>
+
+        <header class="section-header">
+          <p class="eyebrow">Chapter 05</p>
+          <h1 id="gallery-heading">The memories I hold in my heart</h1>
+          <p class="lead memory-intro">Little moments, favorite faces, and memories worth keeping close.</p>
+        </header>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Chapter 6: Promises -->
+    <section id="screen-promises" class="screen" aria-labelledby="promises-heading">
+      <div class="container container--narrow center">
+        <div class="top-bar">
+          <button type="button" class="btn btn--ghost" data-target="screen-hub">← Contents</button>
+          <button type="button" class="btn btn--secondary" data-target="screen-letter">Read Your Letter →</button>
+        </div>
+
+        <p class="eyebrow">Chapter 06</p>
+        <h1 id="promises-heading">My Promises to You</h1>
+        <div class="promise-list">
+          <p><span>♥</span> I promise that I will always stay with JESUS.</p>
+          <p><span>♥</span> I promise that I will never leave you ❤️</p>
+          <p><span>♥</span> I promise that I will make you proud 🥰</p>
+          <p><span>♥</span> I promise that I will always stand beside you, whatever the situation 🫂❤️‍🩹</p>
+          <p><span>♥</span> I promise you.</p>
+          <p><span>♥</span> I promise you that I will become better and always listen to you, no matter what.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Letter -->
+    <section id="screen-letter" class="screen" aria-labelledby="letter-heading">
+      <div class="container">
+        <div class="top-bar">
+          <button type="button" class="btn btn--ghost" data-target="screen-hub">← Contents</button>
+          <button type="button" class="btn btn--secondary" data-target="screen-closing">Closing →</button>
+        </div>
+
+        <article class="letter-paper">
+          <div class="letter-paper__body">
+            <p class="eyebrow">Chapter 07</p>
+            <h1 id="letter-heading">A Note for Today</h1>
+            <p><strong>FIRSTLY, THE HAPPIEST BIRTHDAY, DEEPU! ❤️🎂</strong></p>
+            <p>
+              NAKU NEEKU LETTER RAYALI ANNA THOUGHT VACHINAPPATI NUNCHI CHALA IDEAS CHUSA,
+              but yedi rayali ani pinchaledu coz avi naa thoughts kavu. Anduke naa manasulo unna matalu neeku letter ga rayali anukunna, Deepu.
+            </p>
+            <p>
+              <strong>MANA LOVE CHALA ANDAM GA START AYINDI</strong> and I hope inka mundu kuda happy ga undali ani korukuntunna.
+              Mana love starting nunchi ippativaraku chala ups &amp; downs vachayi, but still together.
+              Chala godavalu vachayi, tittukunnam, kottukunnam… Godava ayina prati sari love meeda interest pothadi,
+              but malli nuvvu vachi bujjaginchukuntav.
+              <strong>ADI NAKU CHALA ISTAM, NIJAM GA CHEPTUNNA.</strong>
+            </p>
+            <p>
+              <strong>NA LIFE LO MAA MOM DAD TARVATHA NINNE EKKUVAGA PREMINCHA,</strong>
+              naa chinni kanna kanna ekkuva premincha.
+              Godava ayina prati sari manam vidipotam emo ani anipistadi,
+              but nilo inka naa paata Deepu brathike unnadu anna chinna nammakam undi kabatte love meeda interest undi.
+            </p>
+            <p>
+              <strong>YOU ARE MY SECOND &amp; LAST LOVE OF MY LIFE,</strong> and I want to see my man be successful in life.
+              Ninnu eppatiki vidichi pettanu, until you bring another girl into your life! 😂❤️
+            </p>
+            <p>
+              <strong>GODAVA AYINDI GA ANDUKE LETTER SARIGA RAYALEDU,</strong> aina lover ga unnappudu baga rasedanni.
+              Ippudu pellam aipoyaka ee letter ye ekkuva rayadam…
+              <strong>NIKU MUSKONI ADJUST AIPO AMMAKUCHI</strong>
+            </p>
+            <p><strong>LUUUUU!</strong> ❤️</p>
+            <p><strong>ITLU NEE ♥</strong></p>
+            <p><strong>♥ MONDI PELLAM ❤️</strong></p>
+          </div>
+          <figure class="letter-paper__media">
+            <img src="assets/letter-final.png" alt="Our favorite portrait at the end of the letter" />
+          </figure>
+        </article>
+        <div class="letter-final-note">
+          <p>E letter guthuku vundi ga evaru rasaro. You made a ocean in my eyes after reading it</p>
+          <p>and once again happiest birthday</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section id="screen-closing" class="screen" aria-labelledby="closing-heading">
+      <div class="container container--narrow center">
+        <p class="eyebrow">Fin</p>
+        <h1 id="closing-heading">Here’s to the Next Chapter</h1>
+        <p class="lead">Happy Birthday.</p>
+        <button type="button" class="btn btn--ghost" data-target="screen-hub">Return to Contents</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/memories/manifest.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
